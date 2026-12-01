@@ -1,12 +1,13 @@
 // Release Notes From Real Life — entry.
 //
 // The program writes a single changelog line about an everyday life bug to
-// /output/entry.txt. The line: a "fix" that standardises the filler "lol"
-// as a polite acknowledgment ships, and the regression fires it at the one
-// text where it must never land — Mum's pet-death message. Flat release-note
-// voice, concrete trigger phrases, punch in the final words.
+// entry.txt in the output directory. The line: a hotfix removes the
+// autopilot "fine" that answers every "how are you?" before the brain has
+// checked whether the question deserved a real answer — and the regression
+// records the one question that reflex should never have answered. Flat
+// release-note voice, the exact trigger phrases quoted, punch last.
 //
-// Run:  node main.ts            (writes /output/entry.txt)
+// Run:  node main.ts            (writes entry.txt to $MAKEFUN_OUTPUT_DIR, default /output)
 //       node main.ts --self-test (validates the line + the guards, no output file)
 
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -14,9 +15,10 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
 const ENTRY =
-  "v1.5.4 — Fixed: Standardized 'lol' as polite acknowledgment [BUG-4421]. Regression: Sent 'lol' to mom's 'RIP Fluffy' text; she blocked me.";
+  'v1.9.9 Hotfix: no longer answers "fine" to "how are you?" Regression: answered "fine" to "how\'s the divorce going?"';
 const MAX_CHARS = 160;
-const OUT_PATH = "/output/entry.txt";
+const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const OUT_PATH = join(OUT_DIR, "entry.txt");
 
 // --- guards: each names one rule the line must satisfy ---
 
